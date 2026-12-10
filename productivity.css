@@ -1,0 +1,597 @@
+
+/* =========================================
+   LIFEOS PRODUCTIVITY — COMPLETE STYLES
+   ESSENCE: Oxblood × Sand
+   PULSE: Midnight × Deep Plum
+========================================= */
+
+#productivityPage {
+    width: 100%;
+}
+
+.productivity-header {
+    margin-bottom: 32px;
+}
+
+.productivity-eyebrow {
+    color: var(--muted-rose);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.productivity-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5vw, 48px);
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.productivity-header p:last-child {
+    color: var(--muted-text);
+}
+
+/* STATISTICS */
+
+.productivity-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.productivity-stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 22px;
+}
+
+.productivity-stat-card span {
+    color: var(--muted-text);
+    font-size: 13px;
+}
+
+.productivity-stat-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    margin-top: 9px;
+}
+
+/* SHARED CARDS */
+
+.productivity-progress-card,
+.productivity-add-card,
+.productivity-list-card,
+.projects-section-card,
+.project-form-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 27px;
+    margin-bottom: 22px;
+}
+
+.productivity-progress-heading,
+.projects-heading-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 19px;
+}
+
+.productivity-progress-heading h2,
+.productivity-section-heading h2,
+.projects-heading-row h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 500;
+}
+
+.productivity-progress-heading p,
+.productivity-section-heading p,
+.projects-heading-row p {
+    color: var(--muted-text);
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.productivity-progress-heading strong {
+    color: var(--muted-rose);
+    font-size: 23px;
+}
+
+.productivity-progress-track,
+.project-progress-track {
+    height: 10px;
+    background: var(--soft-blush);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#progressBar,
+.project-progress-fill {
+    width: 0%;
+    height: 100%;
+    background: var(--muted-rose);
+    border-radius: inherit;
+    transition: width 0.3s ease;
+}
+
+/* PROJECTS */
+
+.projects-section-card {
+    margin-top: 26px;
+}
+
+.projects-heading-row {
+    align-items: flex-start;
+}
+
+.projects-count {
+    background: var(--soft-blush);
+    color: var(--text);
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.project-card {
+    min-width: 0;
+    padding: 21px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--background);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.project-card:hover {
+    border-color: var(--dusty-rose);
+    transform: translateY(-2px);
+}
+
+.project-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 13px;
+}
+
+.project-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.project-status {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+    padding: 6px 9px;
+    border-radius: 20px;
+    background: var(--soft-blush);
+    color: var(--muted-rose);
+    white-space: nowrap;
+}
+
+.project-description {
+    color: var(--muted-text);
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 18px;
+    overflow-wrap: anywhere;
+}
+
+.project-progress-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--muted-text);
+    margin-bottom: 9px;
+}
+
+.project-progress-info strong {
+    color: var(--text);
+}
+
+.project-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 17px;
+    flex-wrap: wrap;
+}
+
+.project-deadline {
+    color: var(--muted-text);
+    font-size: 12px;
+}
+
+.project-card-actions {
+    display: flex;
+    gap: 7px;
+}
+
+.project-card-actions button,
+.project-form-actions button {
+    padding: 9px 13px;
+    border-radius: 9px;
+    background: var(--soft-blush);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.project-card-actions button:hover,
+.project-form-actions button:hover {
+    background: var(--muted-rose);
+    color: white;
+}
+
+/* PROJECT FORM */
+
+.project-form-card[hidden],
+.projects-grid[hidden] {
+    display: none;
+}
+
+.project-form-card {
+    margin-top: 20px;
+}
+
+.project-form {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.project-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.project-form-actions button[type="submit"] {
+    background: var(--muted-rose);
+    color: white;
+}
+
+.project-form-actions button[hidden] {
+    display: none;
+}
+
+/* FORM */
+
+.productivity-section-heading {
+    margin-bottom: 22px;
+}
+
+#taskForm {
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+}
+
+.task-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.task-field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.task-field input,
+.task-field select,
+.task-search input,
+.task-filter-row select {
+    width: 100%;
+    min-width: 0;
+    padding: 13px 14px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: var(--background);
+    color: var(--text);
+    font: inherit;
+    outline: none;
+}
+
+.task-field input:focus,
+.task-field select:focus,
+.task-search input:focus,
+.task-filter-row select:focus {
+    border-color: var(--muted-rose);
+}
+
+.task-form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.task-form-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.task-form-actions button {
+    padding: 12px 22px;
+    border-radius: 11px;
+    background: var(--muted-rose);
+    color: white;
+    font-weight: 600;
+}
+
+.task-form-actions button:hover {
+    background: var(--dusty-rose);
+}
+
+#cancelEditBtn {
+    background: var(--soft-blush);
+    color: var(--text);
+}
+
+#cancelEditBtn[hidden] {
+    display: none;
+}
+
+/* SEARCH AND FILTERS */
+
+.task-search {
+    margin-bottom: 15px;
+}
+
+.task-filter-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.task-filter-row label {
+    font-size: 13px;
+    color: var(--muted-text);
+}
+
+.task-filter-row select {
+    width: auto;
+    min-width: 135px;
+    padding: 10px 12px;
+}
+
+/* TASK LIST */
+
+.productivity-task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.productivity-task-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 17px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--background);
+    transition: border-color 0.2s ease;
+}
+
+.productivity-task-item:hover {
+    border-color: var(--dusty-rose);
+}
+
+.productivity-task-item input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    accent-color: var(--muted-rose);
+}
+
+.productivity-task-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.productivity-task-title {
+    font-size: 15px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.productivity-task-item.is-completed .productivity-task-title {
+    text-decoration: line-through;
+    color: var(--muted-text);
+}
+
+.productivity-task-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 9px;
+    align-items: center;
+}
+
+.task-tag {
+    display: inline-block;
+    font-size: 11px;
+    padding: 5px 9px;
+    border-radius: 20px;
+    background: var(--soft-blush);
+    color: var(--text);
+}
+
+.priority-high {
+    background: #F4DEDF;
+    color: #8E2834;
+}
+
+.priority-medium {
+    background: #F1E6D1;
+    color: #846022;
+}
+
+.priority-low {
+    background: #DCEBE0;
+    color: #356548;
+}
+
+body.pulse-theme .priority-high {
+    background: #512F3A;
+    color: #F0B5BE;
+}
+
+body.pulse-theme .priority-medium {
+    background: #4A4030;
+    color: #E6CA91;
+}
+
+body.pulse-theme .priority-low {
+    background: #30483C;
+    color: #B1D7BD;
+}
+
+.task-overdue {
+    color: #B42318;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+body.pulse-theme .task-overdue {
+    color: #F0A2A2;
+}
+
+/* TASK ACTIONS */
+
+.productivity-task-actions {
+    display: flex;
+    gap: 7px;
+    flex-shrink: 0;
+}
+
+.productivity-task-actions button {
+    padding: 8px 11px;
+    border-radius: 9px;
+    background: var(--soft-blush);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.productivity-task-actions button:hover {
+    background: var(--muted-rose);
+    color: white;
+}
+
+#taskMessage,
+#projectMessage {
+    color: var(--muted-text);
+    font-size: 13px;
+    margin-bottom: 14px;
+    min-height: 18px;
+}
+
+.task-empty-state,
+.project-empty-state {
+    padding: 30px 15px;
+    text-align: center;
+    color: var(--muted-text);
+    font-size: 14px;
+    border: 1px dashed var(--border);
+    border-radius: 14px;
+}
+
+/* ACCESSIBILITY */
+
+.productivity-page button:focus-visible,
+#productivityPage button:focus-visible,
+#productivityPage input:focus-visible,
+#productivityPage select:focus-visible {
+    outline: 2px solid var(--muted-rose);
+    outline-offset: 3px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+    .productivity-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .task-form-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 550px) {
+    .productivity-stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .productivity-stat-card {
+        padding: 16px;
+    }
+
+    .productivity-stat-card h2 {
+        font-size: 28px;
+    }
+
+    .productivity-progress-card,
+    .productivity-add-card,
+    .productivity-list-card,
+    .projects-section-card,
+    .project-form-card {
+        padding: 18px;
+    }
+
+    .task-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .productivity-task-item {
+        flex-wrap: wrap;
+    }
+
+    .productivity-task-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    .task-filter-row {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .task-filter-row select {
+        width: 100%;
+    }
+
+    .projects-heading-row {
+        flex-direction: column;
+    }
+}

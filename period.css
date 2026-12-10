@@ -1,0 +1,269 @@
+
+/* =========================================
+   LIFEOS — PERIOD TRACKER
+   ESSENCE × PULSE COMPATIBLE
+========================================= */
+
+#periodPage {
+    padding-bottom: 35px;
+}
+
+.period-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.period-eyebrow {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--text-muted, #987b78);
+    font-weight: 600;
+}
+
+.period-header h1 {
+    margin: 8px 0;
+    font-size: 30px;
+}
+
+.period-header p {
+    margin: 0;
+    color: var(--text-muted, #888);
+}
+
+.period-date-card,
+.period-panel,
+.period-stat-card {
+    background: var(--card-bg, #fff);
+    border: 1px solid var(--border-color, #eadfdd);
+    border-radius: 16px;
+    padding: 20px;
+}
+
+.period-date-card {
+    min-width: 130px;
+    text-align: center;
+}
+
+.period-date-card span,
+.period-date-card strong {
+    display: block;
+}
+
+.period-date-card span {
+    font-size: 12px;
+    color: var(--text-muted, #888);
+    margin-bottom: 7px;
+}
+
+.period-disclaimer {
+    padding: 14px 17px;
+    margin-bottom: 22px;
+    border-radius: 12px;
+    background: var(--soft-bg, #f6eeee);
+    color: var(--text-color, #674b4b);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.period-overview {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.period-stat-card p {
+    color: var(--text-muted, #888);
+    font-size: 13px;
+    margin: 0 0 12px;
+}
+
+.period-stat-card h2 {
+    font-size: 24px;
+    margin: 0;
+    color: var(--accent-color, #874b59);
+}
+
+.period-main-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.period-panel {
+    margin-bottom: 20px;
+}
+
+.period-panel h2 {
+    font-size: 19px;
+    margin: 0 0 18px;
+}
+
+.period-panel h3 {
+    font-size: 15px;
+    margin: 0 0 15px;
+}
+
+.period-panel form {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.period-panel label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 6px;
+    color: var(--text-color, #554747);
+}
+
+.period-panel input,
+.period-panel textarea,
+.period-panel select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color, #e5d8d6);
+    border-radius: 9px;
+    background: var(--input-bg, #fff);
+    color: var(--text-color, #333);
+    font: inherit;
+    box-sizing: border-box;
+}
+
+.period-panel textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.period-panel input:focus,
+.period-panel textarea:focus,
+.period-panel select:focus {
+    outline: none;
+    border-color: var(--accent-color, #874b59);
+}
+
+.period-panel button {
+    padding: 12px 17px;
+    border: none;
+    border-radius: 9px;
+    background: var(--accent-color, #874b59);
+    color: white;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.period-panel button:hover {
+    opacity: 0.85;
+}
+
+#periodSettingsMessage,
+#periodLogMessage,
+#periodNotesMessage {
+    font-size: 13px;
+    color: var(--accent-color, #874b59);
+    margin: 5px 0 0;
+}
+
+#periodCalendarGrid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.period-calendar-day {
+    min-height: 48px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 9px;
+    background: var(--soft-bg, #f6eeee);
+    font-size: 13px;
+}
+
+.period-calendar-day.period-bleeding {
+    background: #ead0d5;
+    color: #713b49;
+}
+
+.period-calendar-day.period-predicted {
+    background: #f3e8d8;
+    color: #795c32;
+}
+
+.period-calendar-day.period-today {
+    outline: 2px solid var(--accent-color, #874b59);
+    font-weight: 700;
+}
+
+.period-calendar-weekday {
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-muted, #888);
+    padding: 8px 0;
+}
+
+.period-history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border-color, #eadfdd);
+}
+
+.period-history-item:last-child {
+    border-bottom: none;
+}
+
+.period-history-item p {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: var(--text-muted, #888);
+}
+
+.period-empty-state {
+    color: var(--text-muted, #888);
+    font-size: 13px;
+    padding: 12px 0;
+}
+
+@media (max-width: 750px) {
+    .period-main-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .period-overview {
+        grid-template-columns: 1fr;
+    }
+
+    .period-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .period-date-card {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+@media (max-width: 420px) {
+    .period-panel {
+        padding: 15px;
+    }
+
+    #periodCalendarGrid {
+        gap: 4px;
+    }
+
+    .period-calendar-day {
+        min-height: 38px;
+        font-size: 11px;
+    }
+}

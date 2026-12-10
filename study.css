@@ -1,0 +1,452 @@
+
+/* =========================================
+   LIFEOS — STUDY SPACE
+   ESSENCE: Oxblood × Sand
+   PULSE: Midnight × Deep Plum
+========================================= */
+
+/* MAIN CONTAINER */
+
+#studyPage {
+    width: 100%;
+    padding: 20px 0 50px;
+    color: var(--text);
+}
+
+#studyPage .study-container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 10px;
+}
+
+/* HEADER */
+
+#studyPage .study-header {
+    margin-bottom: 32px;
+}
+
+#studyPage .study-header h1 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(30px, 4vw, 42px);
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text);
+}
+
+#studyPage .study-header p {
+    color: var(--muted-text);
+    font-size: 15px;
+}
+
+/* COMMON SECTION STYLE */
+
+#studyPage .timer-section,
+#studyPage .duration-section,
+#studyPage .study-statistics,
+#studyPage .break-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 30px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+}
+
+/* FOCUS TIMER */
+
+#studyPage .timer-section {
+    text-align: center;
+    padding: 45px 25px;
+}
+
+#studyPage .timer-label,
+#studyPage .statistics-heading > p,
+#studyPage .break-heading > p {
+    color: var(--dusty-rose);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+#studyPage .timer-display {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    font-family: "DM Sans", sans-serif;
+    font-size: clamp(48px, 9vw, 82px);
+    font-weight: 500;
+    letter-spacing: 2px;
+    color: var(--text);
+    margin: 15px 0;
+    font-variant-numeric: tabular-nums;
+}
+
+#studyPage #timerStatus {
+    color: var(--muted-text);
+    font-size: 14px;
+    margin: 12px 0 24px;
+}
+
+/* BUTTONS */
+
+#studyPage button {
+    font-family: "DM Sans", sans-serif;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+#studyPage .timer-controls,
+#studyPage .break-controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+#studyPage .timer-controls button,
+#studyPage .break-controls button,
+#studyPage #setCustomTime {
+    border: 1px solid var(--dusty-rose);
+    background: var(--dusty-rose);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#studyPage .timer-controls button:hover,
+#studyPage .break-controls button:hover,
+#studyPage #setCustomTime:hover {
+    background: var(--muted-rose);
+    border-color: var(--muted-rose);
+    transform: translateY(-2px);
+}
+
+#studyPage #pauseBtn,
+#studyPage #resetBtn,
+#studyPage #pauseBreak,
+#studyPage #resetBreak {
+    background: transparent;
+    color: var(--text);
+    border-color: var(--border);
+}
+
+#studyPage #pauseBtn:hover,
+#studyPage #resetBtn:hover,
+#studyPage #pauseBreak:hover,
+#studyPage #resetBreak:hover {
+    background: var(--soft-blush);
+}
+
+/* DURATION SECTION */
+
+#studyPage .duration-section h2,
+#studyPage .statistics-heading h2,
+#studyPage .session-history h2,
+#studyPage .break-heading h2 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 25px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 8px;
+}
+
+#studyPage .duration-section > p,
+#studyPage .statistics-heading > span,
+#studyPage .break-heading > span {
+    color: var(--muted-text);
+    font-size: 13px;
+}
+
+#studyPage .duration-options {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin: 24px 0 30px;
+}
+
+#studyPage .duration-btn,
+#studyPage .break-btn {
+    padding: 13px 10px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--background);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#studyPage .duration-btn:hover,
+#studyPage .break-btn:hover {
+    border-color: var(--dusty-rose);
+}
+
+#studyPage .duration-btn.active,
+#studyPage .break-btn.active {
+    background: var(--dusty-rose);
+    color: #fff;
+    border-color: var(--dusty-rose);
+}
+
+/* CUSTOM DURATION */
+
+#studyPage .custom-duration {
+    border-top: 1px solid var(--border);
+    padding-top: 25px;
+}
+
+#studyPage .custom-duration h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 15px;
+}
+
+#studyPage .custom-inputs {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+#studyPage .custom-inputs input {
+    width: 85px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--background);
+    color: var(--text);
+    text-align: center;
+    font-size: 15px;
+    outline: none;
+}
+
+#studyPage .custom-inputs input:focus {
+    border-color: var(--dusty-rose);
+}
+
+#studyPage .custom-inputs span {
+    color: var(--muted-text);
+    font-weight: 600;
+}
+
+/* STATISTICS */
+
+#studyPage .study-statistics {
+    padding: 30px;
+}
+
+#studyPage .statistics-heading {
+    margin-bottom: 25px;
+}
+
+#studyPage .statistics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 30px;
+}
+
+#studyPage .stat-card {
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 22px;
+}
+
+#studyPage .stat-icon {
+    display: inline-flex;
+    color: var(--dusty-rose);
+    font-size: 22px;
+    margin-bottom: 14px;
+}
+
+#studyPage .stat-card p {
+    color: var(--muted-text);
+    font-size: 12px;
+    margin-bottom: 9px;
+}
+
+#studyPage .stat-card h3 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 25px;
+    color: var(--text);
+    font-weight: 600;
+}
+
+/* SESSION HISTORY */
+
+#studyPage .session-history {
+    border-top: 1px solid var(--border);
+    padding-top: 25px;
+}
+
+#studyPage .session-history h2 {
+    font-size: 21px;
+    margin-bottom: 18px;
+}
+
+#studyPage .history-item {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 12px;
+    border-bottom: 1px solid var(--border);
+    color: var(--muted-text);
+    font-size: 13px;
+}
+
+#studyPage .history-item strong {
+    color: var(--text);
+    text-align: center;
+}
+
+#studyPage .history-item span:last-child {
+    text-align: right;
+}
+
+#studyPage .empty-history {
+    color: var(--muted-text);
+    font-size: 13px;
+    padding: 15px 0;
+}
+
+/* BREAK SECTION */
+
+#studyPage .break-section {
+    text-align: center;
+    padding: 35px 25px;
+}
+
+#studyPage .break-display {
+    font-size: clamp(42px, 7vw, 60px);
+    font-weight: 500;
+    letter-spacing: 3px;
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+    margin: 25px 0;
+}
+
+#studyPage .break-options {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+#studyPage #breakStatus {
+    color: var(--muted-text);
+    font-size: 13px;
+    margin-top: 18px;
+}
+
+/* INPUT FOCUS */
+
+#studyPage button:focus-visible,
+#studyPage input:focus-visible {
+    outline: 2px solid var(--dusty-rose);
+    outline-offset: 3px;
+}
+
+/* PULSE THEME */
+
+body.pulse-theme #studyPage .timer-section,
+body.pulse-theme #studyPage .duration-section,
+body.pulse-theme #studyPage .study-statistics,
+body.pulse-theme #studyPage .break-section {
+    background: var(--surface);
+    border-color: var(--border);
+}
+
+body.pulse-theme #studyPage .stat-card,
+body.pulse-theme #studyPage .duration-btn,
+body.pulse-theme #studyPage .break-btn,
+body.pulse-theme #studyPage .custom-inputs input {
+    background: var(--background);
+    color: var(--text);
+}
+
+body.pulse-theme #studyPage .duration-btn.active,
+body.pulse-theme #studyPage .break-btn.active {
+    background: var(--dusty-rose);
+    color: white;
+}
+
+body.pulse-theme #studyPage .timer-controls button,
+body.pulse-theme #studyPage .break-controls button,
+body.pulse-theme #studyPage #setCustomTime {
+    background: var(--dusty-rose);
+    border-color: var(--dusty-rose);
+    color: white;
+}
+
+body.pulse-theme #studyPage #pauseBtn,
+body.pulse-theme #studyPage #resetBtn,
+body.pulse-theme #studyPage #pauseBreak,
+body.pulse-theme #studyPage #resetBreak {
+    background: transparent;
+    color: var(--text);
+    border-color: var(--border);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 750px) {
+    #studyPage .duration-options {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #studyPage .statistics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #studyPage .stat-card {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    #studyPage {
+        padding-top: 10px;
+    }
+
+    #studyPage .study-container {
+        padding: 0 4px;
+    }
+
+    #studyPage .timer-section,
+    #studyPage .duration-section,
+    #studyPage .study-statistics,
+    #studyPage .break-section {
+        padding: 22px 16px;
+        border-radius: 16px;
+    }
+
+    #studyPage .timer-display {
+        gap: 5px;
+    }
+
+    #studyPage .timer-controls button,
+    #studyPage .break-controls button {
+        padding: 11px 17px;
+    }
+
+    #studyPage .custom-inputs {
+        gap: 7px;
+    }
+
+    #studyPage .custom-inputs input {
+        width: 65px;
+    }
+
+    #studyPage .history-item {
+        font-size: 11px;
+        gap: 5px;
+    }
+}

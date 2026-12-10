@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sign In | LifeOS</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">LifeOS.</a>
+        <a href="index.html" class="secondary-btn">Back to Home</a>
+    </nav>
+
+    <main class="login-container">
+        <div class="login-card">
+
+            <p class="eyebrow">WELCOME BACK</p>
+
+            <h1>Good to see you.</h1>
+
+            <p class="login-description">
+                Sign in to continue your journey with LifeOS.
+            </p>
+
+            <form id="loginForm">
+
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    required
+                >
+
+                <button type="submit" class="primary-btn login-button">
+                    Sign In
+                </button>
+
+                <p id="authMessage" role="status"></p>
+
+            </form>
+
+            <p class="signup-text">
+                New to LifeOS?
+                <a href="signup.html">Create an account</a>
+            </p>
+
+        </div>
+    </main>
+
+    <!-- Supabase library -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Check library -->
+    <script>
+        if (!window.supabase) {
+            document.getElementById("authMessage").textContent =
+                "Supabase failed to load. Check your internet connection.";
+        }
+    </script>
+
+    <!-- LifeOS configuration -->
+    <script src="supabase-config.js"></script>
+
+    <!-- Authentication -->
+    <script src="auth.js"></script>
+
+</body>
+</html>

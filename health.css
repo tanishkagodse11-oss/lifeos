@@ -1,0 +1,338 @@
+
+/* =========================================
+   LIFEOS — HEALTH & WELLNESS
+========================================= */
+
+.health-header {
+    margin-bottom: 30px;
+}
+
+.health-eyebrow,
+.health-section-heading > p {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #9B6A70;
+    margin-bottom: 10px;
+}
+
+.health-header h1 {
+    font-size: 34px;
+    margin-bottom: 8px;
+}
+
+.health-header > p:last-child {
+    opacity: 0.7;
+}
+
+/* OVERVIEW */
+
+.health-overview-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.health-overview-card {
+    padding: 22px;
+    border-radius: 16px;
+    background: var(--card-bg, #fffaf5);
+    border: 1px solid rgba(120, 80, 80, 0.12);
+}
+
+.health-overview-card span {
+    font-size: 13px;
+    opacity: 0.7;
+}
+
+.health-overview-card h2 {
+    font-size: 24px;
+    margin: 12px 0 6px;
+    overflow-wrap: anywhere;
+}
+
+.health-overview-card p {
+    font-size: 12px;
+    opacity: 0.65;
+}
+
+/* PANELS */
+
+.health-panel {
+    padding: 26px;
+    margin-bottom: 24px;
+    border-radius: 18px;
+    background: var(--card-bg, #fffaf5);
+    border: 1px solid rgba(120, 80, 80, 0.12);
+}
+
+.health-section-heading {
+    margin-bottom: 24px;
+}
+
+.health-section-heading h2 {
+    font-size: 23px;
+    margin-bottom: 7px;
+}
+
+.health-section-heading > span {
+    font-size: 13px;
+    opacity: 0.65;
+}
+
+/* FORMS */
+
+.health-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 18px;
+    min-width: 0;
+}
+
+.health-form-group label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.health-form-group input,
+.health-form-group select,
+.health-form-group textarea {
+    width: 100%;
+    padding: 13px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(120, 80, 80, 0.2);
+    background: var(--input-bg, #ffffff);
+    color: inherit;
+    font: inherit;
+    outline: none;
+}
+
+.health-form-group input:focus,
+.health-form-group select:focus,
+.health-form-group textarea:focus {
+    border-color: #9B6A70;
+}
+
+.health-form-group textarea {
+    resize: vertical;
+}
+
+.health-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.health-panel form > button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    background: #8D555F;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.health-panel form > button:hover {
+    opacity: 0.88;
+}
+
+#wellnessCheckinMessage,
+#sleepMessage,
+#waterMessage,
+#moodJournalMessage,
+#wellnessHabitsMessage {
+    margin-top: 13px;
+    font-size: 13px;
+    opacity: 0.75;
+}
+
+/* HISTORY */
+
+.health-history {
+    margin-top: 28px;
+}
+
+.health-history h3 {
+    margin-bottom: 15px;
+}
+
+.health-history-item {
+    padding: 15px;
+    margin-bottom: 12px;
+    border-radius: 12px;
+    background: rgba(155, 106, 112, 0.07);
+}
+
+.health-history-item h4 {
+    margin-bottom: 6px;
+}
+
+.health-history-item p {
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.health-empty-state {
+    padding: 18px;
+    border-radius: 12px;
+    background: rgba(155, 106, 112, 0.06);
+    font-size: 13px;
+    opacity: 0.7;
+}
+
+/* WATER TRACKER */
+
+.water-tracker {
+    text-align: center;
+    padding: 15px 0;
+}
+
+.water-count-display h2 {
+    font-size: 55px;
+    color: #7889A5;
+    margin-bottom: 4px;
+}
+
+.water-count-display span {
+    font-size: 13px;
+    opacity: 0.7;
+}
+
+.water-controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 22px;
+}
+
+.water-controls button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    background: #7889A5;
+    color: white;
+}
+
+/* WELLNESS HABITS */
+
+.wellness-habits-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+}
+
+.wellness-habit {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    border-radius: 12px;
+    background: rgba(155, 106, 112, 0.07);
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.wellness-habit input {
+    width: 17px;
+    height: 17px;
+    accent-color: #8D555F;
+    flex-shrink: 0;
+}
+
+.wellness-habits-progress {
+    margin-top: 25px;
+}
+
+.wellness-habits-progress > span {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.wellness-progress-track {
+    height: 9px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: rgba(155, 106, 112, 0.15);
+}
+
+#wellnessHabitsProgressBar {
+    height: 100%;
+    width: 0%;
+    background: #9B6A70;
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+    .health-overview-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+    .health-overview-grid,
+    .health-form-grid,
+    .wellness-habits-list {
+        grid-template-columns: 1fr;
+    }
+
+    .health-panel {
+        padding: 18px;
+    }
+
+    .health-header h1 {
+        font-size: 27px;
+    }
+
+    .health-overview-card h2 {
+        font-size: 21px;
+    }
+}
+/* DAILY CHECK-IN BUTTON FIX */
+
+#wellnessCheckinForm .health-save-btn {
+    background: var(--muted-rose) !important;
+    color: #FFFFFF !important;
+    padding: 14px 24px;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#wellnessCheckinForm .health-save-btn:hover {
+    background: var(--dusty-rose) !important;
+    transform: translateY(-2px);
+}
+/* FIX DAILY CHECK-IN BUTTON */
+
+#healthPage #wellnessCheckinForm button.health-save-btn {
+    appearance: none !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    background-color: #702B35 !important;
+    color: #FFFFFF !important;
+    padding: 14px 24px !important;
+    border: none !important;
+    border-radius: 12px !important;
+    font-family: 'DM Sans', sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    cursor: pointer;
+}
+
+#healthPage #wellnessCheckinForm button.health-save-btn:hover {
+    background-color: #8A4149 !important;
+}

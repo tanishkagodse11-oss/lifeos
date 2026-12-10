@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productivity | LifeOS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="dashboard.html" class="logo">LifeOS.</a>
+        <a href="dashboard.html" class="secondary-btn">Back to Dashboard</a>
+    </nav>
+
+    <main class="dashboard-container">
+
+        <section class="dashboard-welcome">
+            <p class="eyebrow">STAY ORGANised</p>
+            <h1>Your Productivity.</h1>
+            <p>Small steps. Consistent progress.</p>
+        </section>
+
+        <section class="task-panel">
+
+            <h2>Today's Tasks</h2>
+
+            <form id="taskForm" class="task-form">
+                <input
+                    type="text"
+                    id="taskInput"
+                    placeholder="What do you need to do?"
+                    required
+                >
+
+                <button type="submit" class="primary-btn">
+                    Add Task
+                </button>
+            </form>
+
+            <div class="task-stats">
+                <p>Total Tasks: <span id="totalTasks">0</span></p>
+                <p>Completed: <span id="completedTasks">0</span></p>
+            </div>
+
+            <ul id="taskList" class="task-list"></ul>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

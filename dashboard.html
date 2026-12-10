@@ -1,0 +1,1307 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeOS | Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="study.css">
+    <link rel="stylesheet" href="productivity.css">
+    <link rel="stylesheet" href="calendar.css">
+    <link rel="stylesheet" href="finance.css">
+    <link rel="stylesheet" href="journal.css">
+    <link rel="stylesheet" href="nutrition.css">
+    <link rel="stylesheet" href="growth.css">
+    <link rel="stylesheet" href="period.css">
+    <link rel="stylesheet" href="vault.css">
+</head>
+
+<body>
+<div class="app-layout" style="visibility: hidden;">
+
+    <!-- SIDEBAR -->
+    <aside class="app-sidebar">
+        <h2 class="sidebar-logo">LifeOS.</h2>
+
+        <nav class="app-navigation">
+            <button type="button" class="app-nav-btn active" data-page="dashboard">Dashboard</button>
+            <button type="button" class="app-nav-btn" data-page="study">Study Space</button>
+            <button type="button" class="app-nav-btn" data-page="productivity">Productivity</button>
+            <button type="button" class="app-nav-btn" data-page="nutrition">Nutrition</button>
+            <button type="button" class="app-nav-btn" data-page="growth">Personal Growth</button>
+            <button type="button" class="app-nav-btn" data-page="vault">Digital Vault</button>
+            <button type="button" class="app-nav-btn" data-page="period">Period Tracker</button>
+            <button type="button" class="app-nav-btn" data-page="journal">Journal</button>
+            <button type="button" class="app-nav-btn" data-page="calendar">Calendar & Events</button>
+            <button type="button" class="app-nav-btn" data-page="finance">Finance</button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button type="button" id="themeToggle">Switch Theme</button>
+            <button type="button" id="logoutBtn">Log Out</button>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="app-main" id="appContent">
+
+        <!-- EXISTING LEFT SCULPTURE -->
+        <div class="left-sculpture"></div>
+        <div id="lifeos3dScene" aria-hidden="true"></div>
+
+        <!-- NEW CENTRAL 3D SCENE -->
+        <div id="lifeos3dScene" aria-hidden="true"></div>
+
+        <!-- DASHBOARD -->
+        <section class="app-page active" id="dashboardPage">
+            <h1>Welcome, <span id="userName">there</span>.</h1>
+            <p>Your life, in sync.</p>
+
+            <div class="dashboard-summary">
+                <h2>Your Overview</h2>
+                <p>Everything you want to improve, in one place.</p>
+            </div>
+
+            <div class="life-area-grid">
+                <div class="life-area-card">
+                    <h3>Nutrition</h3>
+                    <p>Build mindful habits.</p>
+                </div>
+                <div class="life-area-card">
+                    <h3>Academics</h3>
+                    <p>Keep learning.</p>
+                </div>
+                <div class="life-area-card">
+                    <h3>Productivity</h3>
+                    <p>Make every day count.</p>
+                </div>
+                <div class="life-area-card">
+                    <h3>Personal Growth</h3>
+                    <p>Become your best self.</p>
+                </div>
+                <div class="life-area-card">
+                    <h3>Journal</h3>
+                    <p>Your thoughts, your space.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- STUDY SPACE -->
+        <section class="app-page" id="studyPage">
+            <div class="study-container">
+
+                <header class="study-header">
+                    <h1>Study Space</h1>
+                    <p>Your time. Your focus. Your progress.</p>
+                </header>
+
+                <section class="timer-section">
+                    <p class="timer-label">FOCUS SESSION</p>
+
+                    <div class="timer-display">
+                        <span id="hours">00</span>
+                        <span>:</span>
+                        <span id="minutes">25</span>
+                        <span>:</span>
+                        <span id="seconds">00</span>
+                    </div>
+
+                    <p id="timerStatus">Ready to focus?</p>
+
+                    <div class="timer-controls">
+                        <button type="button" id="startBtn">Start</button>
+                        <button type="button" id="pauseBtn">Pause</button>
+                        <button type="button" id="resetBtn">Reset</button>
+                    </div>
+                </section>
+
+                <section class="duration-section">
+                    <h2>Choose Your Study Time</h2>
+                    <p>Select how long you want to focus.</p>
+
+                    <div class="duration-options">
+                        <button type="button" class="duration-btn" data-time="1500">25 Minutes</button>
+                        <button type="button" class="duration-btn" data-time="3000">50 Minutes</button>
+                        <button type="button" class="duration-btn" data-time="3600">1 Hour</button>
+                        <button type="button" class="duration-btn" data-time="7200">2 Hours</button>
+                    </div>
+
+                    <div class="custom-duration">
+                        <h3>Or Set Your Own Time</h3>
+
+                        <div class="custom-inputs">
+                            <input type="number" id="customHours" placeholder="HH" min="0" max="99">
+                            <span>:</span>
+                            <input type="number" id="customMinutes" placeholder="MM" min="0" max="59">
+                            <span>:</span>
+                            <input type="number" id="customSeconds" placeholder="SS" min="0" max="59">
+                        </div>
+
+                        <button type="button" id="setCustomTime">Set Custom Time</button>
+                    </div>
+                </section>
+
+                <section class="study-statistics">
+                    <div class="statistics-heading">
+                        <p>YOUR PROGRESS</p>
+                        <h2>Your Study Journey</h2>
+                        <span>Every focused minute counts.</span>
+                    </div>
+
+                    <div class="statistics-grid">
+                        <div class="stat-card">
+                            <span class="stat-icon">◷</span>
+                            <p>Today's Study Time</p>
+                            <h3 id="todayStudyTime">0h 0m</h3>
+                        </div>
+
+                        <div class="stat-card">
+                            <span class="stat-icon">✦</span>
+                            <p>Completed Sessions</p>
+                            <h3 id="completedSessions">0</h3>
+                        </div>
+
+                        <div class="stat-card">
+                            <span class="stat-icon">⌛</span>
+                            <p>This Week</p>
+                            <h3 id="weeklyStudyTime">0h 0m</h3>
+                        </div>
+                    </div>
+
+                    <div class="session-history">
+                        <h2>Recent Study Sessions</h2>
+                        <div id="sessionHistory">
+                            <p class="empty-history">Your completed sessions will appear here.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="break-section">
+                    <div class="break-heading">
+                        <p>TAKE A BREATHER</p>
+                        <h2>Your Break Time</h2>
+                        <span>Rest is part of your progress.</span>
+                    </div>
+
+                    <div class="break-display" id="breakDisplay">05:00</div>
+
+                    <div class="break-options">
+                        <button type="button" class="break-btn" data-time="300">5 Minutes</button>
+                        <button type="button" class="break-btn" data-time="600">10 Minutes</button>
+                        <button type="button" class="break-btn" data-time="900">15 Minutes</button>
+                    </div>
+
+                    <div class="break-controls">
+                        <button type="button" id="startBreak">Start Break</button>
+                        <button type="button" id="pauseBreak">Pause</button>
+                        <button type="button" id="resetBreak">Reset</button>
+                    </div>
+
+                    <p id="breakStatus">Take a moment for yourself.</p>
+                </section>
+
+            </div>
+        </section>
+
+        <!-- PRODUCTIVITY -->
+        <section class="app-page" id="productivityPage">
+
+            <div class="productivity-header">
+                <div>
+                    <p class="productivity-eyebrow">YOUR DAILY WORKSPACE</p>
+                    <h1>Productivity</h1>
+                    <p>Plan intentionally. Focus on what matters.</p>
+                </div>
+            </div>
+
+            <div class="productivity-stats">
+                <div class="productivity-stat-card"><span>Total Tasks</span><h2 id="totalTasks">0</h2></div>
+                <div class="productivity-stat-card"><span>Completed</span><h2 id="completedTasks">0</h2></div>
+                <div class="productivity-stat-card"><span>Pending</span><h2 id="pendingTasks">0</h2></div>
+                <div class="productivity-stat-card"><span>Overdue</span><h2 id="overdueTasks">0</h2></div>
+            </div>
+
+            <div class="productivity-progress-card">
+                <div class="productivity-progress-heading">
+                    <div>
+                        <h2>Your Progress</h2>
+                        <p>Small steps add up to big results.</p>
+                    </div>
+                    <strong id="progressPercentage">0%</strong>
+                </div>
+                <div class="productivity-progress-track">
+                    <div id="progressBar"></div>
+                </div>
+            </div>
+
+            <div class="projects-section-card">
+                <div class="projects-heading-row">
+                    <div>
+                        <h2>Projects & Work</h2>
+                        <p>Organise your bigger plans into projects.</p>
+                    </div>
+                    <span class="projects-count" id="projectsCount">0 Projects</span>
+                </div>
+
+                <button type="button" id="showProjectFormBtn">+ Create Project</button>
+
+                <div class="project-form-card" id="projectFormCard" hidden>
+                    <h3 id="projectFormTitle">Create a Project</h3>
+
+                    <form id="projectForm" class="project-form">
+                        <div class="task-field">
+                            <label for="projectName">Project name</label>
+                            <input type="text" id="projectName" maxlength="100" placeholder="e.g. LifeOS Website" required>
+                        </div>
+
+                        <div class="task-field">
+                            <label for="projectDescription">Description</label>
+                            <textarea id="projectDescription" maxlength="500" rows="3" placeholder="What is this project about?"></textarea>
+                        </div>
+
+                        <div class="task-field">
+                            <label for="projectTargetDate">Target date</label>
+                            <input type="date" id="projectTargetDate">
+                        </div>
+
+                        <div class="task-field">
+                            <label for="projectStatus">Status</label>
+                            <select id="projectStatus">
+                                <option value="active">Active</option>
+                                <option value="paused">Paused</option>
+                                <option value="completed">Completed</option>
+                            </select>
+                        </div>
+
+                        <div class="project-form-actions">
+                            <button type="submit" id="projectSubmitBtn">Save Project</button>
+                            <button type="button" id="cancelProjectBtn">Cancel</button>
+                        </div>
+                    </form>
+
+                    <p id="projectMessage" role="status"></p>
+                </div>
+
+                <div id="projectsGrid" class="projects-grid">
+                    <p class="project-empty-state">Your projects will appear here.</p>
+                </div>
+            </div>
+
+            <div class="productivity-add-card">
+                <div class="productivity-section-heading">
+                    <h2>Create a Task</h2>
+                    <p>Give your next action a clear direction.</p>
+                </div>
+
+                <form id="taskForm">
+                    <div class="task-field task-title-field">
+                        <label for="taskInput">Task name</label>
+                        <input type="text" id="taskInput" placeholder="What do you need to do?" maxlength="200" required>
+                    </div>
+
+                    <div class="task-form-grid">
+                        <div class="task-field">
+                            <label for="taskCategory">Category</label>
+                            <select id="taskCategory">
+                                <option value="Study">Study</option>
+                                <option value="Personal" selected>Personal</option>
+                                <option value="Work">Work</option>
+                                <option value="Health">Health</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="task-field">
+                            <label for="taskPriority">Priority</label>
+                            <select id="taskPriority">
+                                <option value="high">High</option>
+                                <option value="medium" selected>Medium</option>
+                                <option value="low">Low</option>
+                            </select>
+                        </div>
+
+                        <div class="task-field">
+                            <label for="taskDueDate">Due date</label>
+                            <input type="date" id="taskDueDate">
+                        </div>
+                    </div>
+
+                    <div class="task-field">
+                        <label for="taskProject">Link to project (optional)</label>
+                        <select id="taskProject">
+                            <option value="">No project</option>
+                        </select>
+                    </div>
+
+                    <div class="task-form-actions">
+                        <button type="submit" id="taskSubmitBtn">Add Task</button>
+                        <button type="button" id="cancelEditBtn" hidden>Cancel Edit</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="productivity-list-card">
+                <div class="productivity-section-heading">
+                    <h2>Your Tasks</h2>
+                    <p>Everything you need to keep track of.</p>
+                </div>
+
+                <div class="task-search">
+                    <input type="search" id="taskSearch" placeholder="Search your tasks...">
+                </div>
+
+                <div class="task-filter-row">
+                    <label for="taskFilter">Show</label>
+                    <select id="taskFilter">
+                        <option value="all">All Tasks</option>
+                        <option value="pending">Pending</option>
+                        <option value="completed">Completed</option>
+                        <option value="overdue">Overdue</option>
+                    </select>
+
+                    <label for="categoryFilter">Category</label>
+                    <select id="categoryFilter">
+                        <option value="all">All Categories</option>
+                        <option value="Study">Study</option>
+                        <option value="Personal">Personal</option>
+                        <option value="Work">Work</option>
+                        <option value="Health">Health</option>
+                        <option value="Other">Other</option>
+                    </select>
+
+                    <label for="projectFilter">Project</label>
+                    <select id="projectFilter">
+                        <option value="all">All Projects</option>
+                        <option value="none">No Project</option>
+                    </select>
+                </div>
+
+                <p id="taskMessage" role="status"></p>
+
+                <div id="taskList" class="productivity-task-list">
+                    <p class="task-empty-state">Your tasks will appear here.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- NUTRITION -->
+        <section class="app-page" id="nutritionPage">
+
+            <div class="nutrition-header">
+                <div>
+                    <span class="nutrition-eyebrow">YOUR WELLNESS</span>
+                    <h1>Nutrition</h1>
+                    <p>Build mindful habits, one meal at a time.</p>
+                </div>
+
+                <div class="nutrition-date-card">
+                    <span>Today</span>
+                    <strong id="nutritionTodayDate">Today</strong>
+                </div>
+            </div>
+
+            <div class="nutrition-overview">
+                <div class="nutrition-overview-card">
+                    <span class="nutrition-card-icon">🍽️</span>
+                    <p>Meals logged</p>
+                    <h2 id="nutritionMealCount">0</h2>
+                    <span>Today's meals</span>
+                </div>
+
+                <div class="nutrition-overview-card">
+                    <span class="nutrition-card-icon">💧</span>
+                    <p>Water intake</p>
+                    <h2 id="nutritionWaterCount">0</h2>
+                    <span>Glasses today</span>
+                </div>
+
+                <div class="nutrition-overview-card">
+                    <span class="nutrition-card-icon">🌿</span>
+                    <p>Daily intention</p>
+                    <h2 id="nutritionIntention">Start fresh</h2>
+                    <span>Small habits matter</span>
+                </div>
+            </div>
+
+            <div class="nutrition-main-grid">
+
+                <div class="nutrition-panel nutrition-meal-panel">
+                    <div class="nutrition-panel-heading">
+                        <div>
+                            <span class="nutrition-eyebrow">FOOD JOURNAL</span>
+                            <h2>Meal Diary</h2>
+                            <p>Keep a simple record of your meals.</p>
+                        </div>
+                        <span class="nutrition-heading-icon">🥗</span>
+                    </div>
+
+                    <form id="nutritionMealForm">
+                        <div class="nutrition-form-group">
+                            <label for="nutritionMealType">Meal type</label>
+                            <select id="nutritionMealType" required>
+                                <option value="">Select a meal</option>
+                                <option value="Breakfast">Breakfast</option>
+                                <option value="Lunch">Lunch</option>
+                                <option value="Dinner">Dinner</option>
+                                <option value="Snack">Snack</option>
+                            </select>
+                        </div>
+
+                        <div class="nutrition-form-group">
+                            <label for="nutritionFoodName">What did you eat?</label>
+                            <input type="text" id="nutritionFoodName" placeholder="e.g. Rice, dal and vegetables" maxlength="200" required>
+                        </div>
+
+                        <div class="nutrition-form-group">
+                            <label for="nutritionMealTime">Meal time</label>
+                            <input type="time" id="nutritionMealTime" required>
+                        </div>
+
+                        <div class="nutrition-form-group">
+                            <label for="nutritionMealNotes">Additional notes</label>
+                            <textarea id="nutritionMealNotes" rows="3" placeholder="Add any notes about your meal..." maxlength="500"></textarea>
+                        </div>
+
+                        <div class="nutrition-form-actions">
+                            <button type="submit" id="nutritionSaveMealBtn">+ Save Meal</button>
+                            <button type="button" id="nutritionCancelEditBtn" hidden>Cancel</button>
+                        </div>
+                    </form>
+
+                    <p id="nutritionMealMessage" role="status"></p>
+                </div>
+
+                <div class="nutrition-panel nutrition-water-panel">
+                    <div class="nutrition-panel-heading">
+                        <div>
+                            <span class="nutrition-eyebrow">STAY HYDRATED</span>
+                            <h2>Water Tracker</h2>
+                            <p>Keep track of your water throughout the day.</p>
+                        </div>
+                        <span class="nutrition-heading-icon">💧</span>
+                    </div>
+
+                    <div class="nutrition-water-display">
+                        <div class="nutrition-water-circle">
+                            <span id="nutritionWaterNumber">0</span>
+                            <small>glasses</small>
+                        </div>
+                        <p id="nutritionWaterMessage">Start tracking your water intake.</p>
+                    </div>
+
+                    <div class="nutrition-water-actions">
+                        <button type="button" id="nutritionAddWater">+ Add a glass</button>
+                        <button type="button" id="nutritionRemoveWater">− Remove</button>
+                    </div>
+
+                    <p class="nutrition-water-note">Your hydration record is for awareness, not a strict target.</p>
+                </div>
+
+            </div>
+
+            <div class="nutrition-panel nutrition-history-panel">
+                <div class="nutrition-panel-heading">
+                    <div>
+                        <span class="nutrition-eyebrow">YOUR FOOD RECORD</span>
+                        <h2>Today's Meals</h2>
+                        <p>Your meals, organised in one place.</p>
+                    </div>
+                </div>
+
+                <div id="nutritionMealList" class="nutrition-meal-list">
+                    <div class="nutrition-empty-state">
+                        <span>🥑</span>
+                        <h3>No meals recorded yet</h3>
+                        <p>Your food diary will appear here.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="nutrition-panel nutrition-notes-panel">
+                <div class="nutrition-panel-heading">
+                    <div>
+                        <span class="nutrition-eyebrow">MINDFUL HABITS</span>
+                        <h2>Daily Nutrition Notes</h2>
+                        <p>Notice what helps you feel nourished and energised.</p>
+                    </div>
+                    <span class="nutrition-heading-icon">🌱</span>
+                </div>
+
+                <textarea id="nutritionDailyNotes" rows="4" maxlength="1500" placeholder="How did your meals and hydration feel today? Write your thoughts here..."></textarea>
+
+                <div class="nutrition-notes-actions">
+                    <button type="button" id="nutritionSaveNotesBtn">Save Notes</button>
+                    <p id="nutritionNotesMessage" role="status"></p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- PERSONAL GROWTH -->
+        <section class="app-page" id="growthPage">
+
+            <div class="growth-header">
+                <div>
+                    <span class="growth-eyebrow">YOUR JOURNEY, YOUR PACE</span>
+                    <h1>Personal Growth</h1>
+                    <p>Become more intentional. Celebrate every step forward.</p>
+                </div>
+            </div>
+
+            <div class="growth-overview">
+                <div class="growth-stat-card">
+                    <span>✦</span><p>Active Goals</p><h2 id="growthGoalCount">0</h2>
+                </div>
+                <div class="growth-stat-card">
+                    <span>◈</span><p>Habits Tracked</p><h2 id="growthHabitCount">0</h2>
+                </div>
+                <div class="growth-stat-card">
+                    <span>🏆</span><p>Milestones</p><h2 id="growthMilestoneCount">0</h2>
+                </div>
+            </div>
+
+            <div class="growth-panel">
+                <div class="growth-section-heading">
+                    <div>
+                        <span class="growth-eyebrow">DREAM IT. WORK TOWARDS IT.</span>
+                        <h2>My Goals</h2>
+                        <p>Give your ambitions a place to grow.</p>
+                    </div>
+                </div>
+
+                <form id="growthGoalForm" class="growth-form">
+                    <input type="text" id="growthGoalTitle" placeholder="What do you want to achieve?" maxlength="150" required>
+                    <textarea id="growthGoalDescription" placeholder="Why does this goal matter to you?" rows="3" maxlength="500"></textarea>
+
+                    <div class="growth-form-row">
+                        <select id="growthGoalCategory">
+                            <option value="Personal">Personal</option>
+                            <option value="Learning">Learning</option>
+                            <option value="Career">Career</option>
+                            <option value="Creativity">Creativity</option>
+                            <option value="Wellness">Wellness</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <input type="date" id="growthGoalDate">
+                    </div>
+
+                    <button type="submit" id="growthGoalSubmit">+ Add Goal</button>
+                </form>
+
+                <p id="growthGoalMessage" role="status"></p>
+                <div id="growthGoalsList" class="growth-list">
+                    <p class="growth-empty">Your goals will appear here.</p>
+                </div>
+            </div>
+
+            <div class="growth-panel">
+                <div class="growth-section-heading">
+                    <div>
+                        <span class="growth-eyebrow">SMALL STEPS, DAILY</span>
+                        <h2>My Habits</h2>
+                        <p>Build routines that support the life you want.</p>
+                    </div>
+                </div>
+
+                <form id="growthHabitForm" class="growth-form">
+                    <input type="text" id="growthHabitName" placeholder="Enter a habit..." maxlength="100" required>
+                    <button type="submit" id="growthHabitSubmit">+ Add Habit</button>
+                </form>
+
+                <p id="growthHabitMessage" role="status"></p>
+                <div id="growthHabitsList" class="growth-list">
+                    <p class="growth-empty">Your habits will appear here.</p>
+                </div>
+            </div>
+
+            <div class="growth-panel">
+                <div class="growth-section-heading">
+                    <div>
+                        <span class="growth-eyebrow">LOOK HOW FAR YOU'VE COME</span>
+                        <h2>Milestones & Achievements</h2>
+                        <p>Remember the moments that made you proud.</p>
+                    </div>
+                </div>
+
+                <form id="growthMilestoneForm" class="growth-form">
+                    <input type="text" id="growthMilestoneTitle" placeholder="What did you accomplish?" maxlength="150" required>
+                    <textarea id="growthMilestoneDescription" placeholder="Tell the story behind this moment..." rows="3" maxlength="500"></textarea>
+                    <input type="date" id="growthMilestoneDate" required>
+                    <button type="submit" id="growthMilestoneSubmit">+ Save Milestone</button>
+                </form>
+
+                <p id="growthMilestoneMessage" role="status"></p>
+                <div id="growthMilestonesList" class="growth-list">
+                    <p class="growth-empty">Your achievements will appear here.</p>
+                </div>
+            </div>
+
+            <div class="growth-panel growth-reflection-panel">
+                <div class="growth-section-heading">
+                    <div>
+                        <span class="growth-eyebrow">A MOMENT WITH YOURSELF</span>
+                        <h2>Personal Reflection</h2>
+                        <p>Pause, reflect and understand your journey.</p>
+                    </div>
+                </div>
+
+                <form id="growthReflectionForm" class="growth-form">
+                    <label for="growthReflectionDate">Date</label>
+                    <input type="date" id="growthReflectionDate" required>
+
+                    <label for="growthReflectionContent">What did you learn about yourself?</label>
+                    <textarea id="growthReflectionContent" rows="6" maxlength="2000" placeholder="Write about your experiences, lessons, thoughts or anything you want to remember..." required></textarea>
+
+                    <button type="submit" id="growthReflectionSubmit">Save Reflection</button>
+                </form>
+
+                <p id="growthReflectionMessage" role="status"></p>
+                <div id="growthReflectionsList" class="growth-list">
+                    <p class="growth-empty">Your reflections will appear here.</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- DIGITAL VAULT -->
+        <section class="app-page" id="vaultPage">
+
+            <div class="vault-header">
+                <div>
+                    <span class="vault-eyebrow">YOUR PRIVATE SPACE</span>
+                    <h1>Digital Vault</h1>
+                    <p>Keep important information organised in one place.</p>
+                </div>
+            </div>
+
+            <div class="vault-overview">
+                <div class="vault-stat-card">
+                    <span>📁</span>
+                    <p>Documents</p>
+                    <h2 id="vaultDocumentCount">0</h2>
+                </div>
+                <div class="vault-stat-card">
+                    <span>👤</span>
+                    <p>Contacts</p>
+                    <h2 id="vaultContactCount">0</h2>
+                </div>
+                <div class="vault-stat-card">
+                    <span>⏰</span>
+                    <p>Reminders</p>
+                    <h2 id="vaultReminderCount">0</h2>
+                </div>
+            </div>
+
+            <!-- DOCUMENTS -->
+            <div class="vault-panel">
+                <h2>My Documents</h2>
+                <p>Keep track of document names and expiry dates.</p>
+
+                <form id="vaultDocumentForm">
+                    <label for="vaultDocumentName">Document name</label>
+                    <input type="text" id="vaultDocumentName" placeholder="Document name" maxlength="100" required>
+
+                    <label for="vaultDocumentCategory">Category</label>
+                    <select id="vaultDocumentCategory">
+                        <option value="Education">Education</option>
+                        <option value="Identity">Identity</option>
+                        <option value="Certificates">Certificates</option>
+                        <option value="Other">Other</option>
+                    </select>
+
+                    <label for="vaultDocumentExpiry">Expiry date (optional)</label>
+                    <input type="date" id="vaultDocumentExpiry">
+
+                    <label for="vaultDocumentNotes">Additional notes</label>
+                    <textarea id="vaultDocumentNotes" rows="3" placeholder="Additional notes..." maxlength="500"></textarea>
+
+                    <button type="submit">+ Add Document</button>
+                </form>
+
+                <p id="vaultDocumentMessage" role="status"></p>
+                <div id="vaultDocumentsList"></div>
+            </div>
+
+            <!-- IMPORTANT CONTACTS -->
+            <div class="vault-panel">
+                <h2>Important Contacts</h2>
+                <p>Organise useful contact details.</p>
+
+                <form id="vaultContactForm">
+                    <label for="vaultContactName">Contact name</label>
+                    <input type="text" id="vaultContactName" placeholder="Contact name" maxlength="100" required>
+
+                    <label for="vaultContactNumber">Phone number or email</label>
+                    <input type="text" id="vaultContactNumber" placeholder="Phone number or email" maxlength="150" required>
+
+                    <label for="vaultContactRelation">Category or relationship</label>
+                    <input type="text" id="vaultContactRelation" placeholder="Category or relationship" maxlength="80">
+
+                    <button type="submit">+ Add Contact</button>
+                </form>
+
+                <p id="vaultContactMessage" role="status"></p>
+                <div id="vaultContactsList"></div>
+            </div>
+
+            <!-- REMINDERS -->
+            <div class="vault-panel">
+                <h2>Important Reminders</h2>
+                <p>Keep track of dates that matter.</p>
+
+                <form id="vaultReminderForm">
+                    <label for="vaultReminderTitle">Reminder title</label>
+                    <input type="text" id="vaultReminderTitle" placeholder="Reminder title" maxlength="120" required>
+
+                    <label for="vaultReminderDate">Date</label>
+                    <input type="date" id="vaultReminderDate" required>
+
+                    <label for="vaultReminderNotes">Additional details</label>
+                    <textarea id="vaultReminderNotes" rows="3" placeholder="Additional details..." maxlength="500"></textarea>
+
+                    <button type="submit">+ Add Reminder</button>
+                </form>
+
+                <p id="vaultReminderMessage" role="status"></p>
+                <div id="vaultRemindersList"></div>
+            </div>
+
+            <!-- PERSONAL INVENTORY -->
+            <div class="vault-panel">
+                <h2>Personal Inventory</h2>
+                <p>Keep a simple record of your important belongings.</p>
+
+                <form id="vaultInventoryForm">
+                    <label for="vaultItemName">Item name</label>
+                    <input type="text" id="vaultItemName" placeholder="Item name" maxlength="120" required>
+
+                    <label for="vaultItemCategory">Category</label>
+                    <input type="text" id="vaultItemCategory" placeholder="Category" maxlength="80">
+
+                    <label for="vaultItemNotes">Description or notes</label>
+                    <textarea id="vaultItemNotes" rows="3" placeholder="Description or notes..." maxlength="500"></textarea>
+
+                    <button type="submit">+ Add Item</button>
+                </form>
+
+                <p id="vaultInventoryMessage" role="status"></p>
+                <div id="vaultInventoryList"></div>
+            </div>
+
+            <!-- QUICK NOTES -->
+            <div class="vault-panel">
+                <h2>Quick Notes</h2>
+                <p>Save useful information and small reminders.</p>
+
+                <form id="vaultQuickNoteForm">
+                    <label for="vaultQuickNoteTitle">Note title</label>
+                    <input type="text" id="vaultQuickNoteTitle" placeholder="Note title" maxlength="120" required>
+
+                    <label for="vaultQuickNoteContent">Your note</label>
+                    <textarea id="vaultQuickNoteContent" rows="4" placeholder="Write your note here..." maxlength="2000" required></textarea>
+
+                    <button type="submit">+ Save Note</button>
+                </form>
+
+                <p id="vaultQuickNoteMessage" role="status"></p>
+                <div id="vaultQuickNotesList"></div>
+            </div>
+
+        </section>
+
+        <!-- PERIOD TRACKER -->
+        <section class="app-page" id="periodPage">
+
+            <div class="period-header">
+                <div>
+                    <span class="period-eyebrow">YOUR CYCLE, YOUR WELLNESS</span>
+                    <h1>Period Tracker</h1>
+                    <p>A private space to understand and record your cycle.</p>
+                </div>
+            </div>
+
+            <div class="period-overview">
+
+                <div class="period-stat-card">
+                    <span>🌸</span>
+                    <p>Last period started</p>
+                    <h2 id="periodLastStart">Not recorded</h2>
+                </div>
+
+                <div class="period-stat-card">
+                    <span>🗓️</span>
+                    <p>Cycle length</p>
+                    <h2 id="periodCycleLength">Not enough data</h2>
+                </div>
+
+                <div class="period-stat-card">
+                    <span>✨</span>
+                    <p>Estimated next period</p>
+                    <h2 id="periodNextDate">Not enough data</h2>
+                </div>
+
+            </div>
+
+            <!-- PERIOD LOG -->
+            <div class="period-panel">
+
+                <div class="period-panel-heading">
+                    <div>
+                        <span class="period-eyebrow">CYCLE RECORD</span>
+                        <h2>Log Your Period</h2>
+                        <p>Record dates to build your cycle history.</p>
+                    </div>
+                </div>
+
+                <form id="periodLogForm" class="period-form">
+
+                    <div class="period-form-group">
+                        <label for="periodStartDate">Period start date</label>
+                        <input type="date" id="periodStartDate" required>
+                    </div>
+
+                    <div class="period-form-group">
+                        <label for="periodEndDate">Period end date</label>
+                        <input type="date" id="periodEndDate">
+                    </div>
+
+                    <button type="submit" id="periodSaveBtn">Save Period Record</button>
+
+                </form>
+
+                <p id="periodLogMessage" role="status"></p>
+
+            </div>
+
+            <!-- SYMPTOMS AND NOTES -->
+            <div class="period-panel">
+
+                <div class="period-panel-heading">
+                    <div>
+                        <span class="period-eyebrow">HOW ARE YOU FEELING?</span>
+                        <h2>Symptoms & Notes</h2>
+                        <p>Record your experiences without judgement.</p>
+                    </div>
+                </div>
+
+                <form id="periodNoteForm" class="period-form">
+
+                    <div class="period-form-group">
+                        <label for="periodNoteDate">Date</label>
+                        <input type="date" id="periodNoteDate" required>
+                    </div>
+
+                    <div class="period-form-group">
+                        <label for="periodFlow">Flow</label>
+                        <select id="periodFlow">
+                            <option value="">Select flow (optional)</option>
+                            <option value="Light">Light</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Heavy">Heavy</option>
+                            <option value="Not bleeding">Not bleeding</option>
+                        </select>
+                    </div>
+
+                    <div class="period-form-group">
+                        <label for="periodSymptoms">Symptoms</label>
+                        <select id="periodSymptoms" multiple>
+                            <option value="Cramps">Cramps</option>
+                            <option value="Headache">Headache</option>
+                            <option value="Bloating">Bloating</option>
+                            <option value="Fatigue">Fatigue</option>
+                            <option value="Mood changes">Mood changes</option>
+                            <option value="Tenderness">Tenderness</option>
+                            <option value="No symptoms">No symptoms</option>
+                        </select>
+                        <small>You can select more than one.</small>
+                    </div>
+
+                    <div class="period-form-group">
+                        <label for="periodNotes">Personal notes</label>
+                        <textarea id="periodNotes" rows="4" maxlength="1500" placeholder="Anything you'd like to remember about today..."></textarea>
+                    </div>
+
+                    <button type="submit" id="periodSaveNoteBtn">Save Daily Note</button>
+
+                </form>
+
+                <p id="periodNoteMessage" role="status"></p>
+
+            </div>
+
+            <!-- CYCLE HISTORY -->
+            <div class="period-panel">
+
+                <div class="period-panel-heading">
+                    <div>
+                        <span class="period-eyebrow">YOUR RECORDS</span>
+                        <h2>Cycle History</h2>
+                        <p>Look back at the dates you've recorded.</p>
+                    </div>
+                </div>
+
+                <div id="periodHistoryList" class="period-history-list">
+                    <p class="period-empty">Your period records will appear here.</p>
+                </div>
+
+            </div>
+
+            <!-- DAILY NOTES HISTORY -->
+            <div class="period-panel">
+
+                <div class="period-panel-heading">
+                    <div>
+                        <span class="period-eyebrow">YOUR WELLNESS NOTES</span>
+                        <h2>Recent Notes</h2>
+                        <p>Your saved symptoms and notes.</p>
+                    </div>
+                </div>
+
+                <div id="periodNotesList" class="period-history-list">
+                    <p class="period-empty">Your notes will appear here.</p>
+                </div>
+
+            </div>
+
+            <p class="period-disclaimer">
+                Cycle predictions are estimates, not medical advice. Cycles can naturally vary.
+                If you have concerns about your period or symptoms, speak with a healthcare professional.
+            </p>
+
+        </section>
+
+        <!-- JOURNAL -->
+        <section class="app-page" id="journalPage">
+
+            <div class="journal-header">
+                <p class="journal-eyebrow">YOUR PERSONAL SPACE</p>
+                <h1>My Journal</h1>
+                <p>A quiet space to reflect, express and understand yourself.</p>
+            </div>
+
+            <div class="journal-welcome-card">
+                <h2>Dear Diary...</h2>
+                <p>Every day has a story. This is where yours belongs.</p>
+            </div>
+
+            <div class="journal-editor-card">
+                <h2 id="journalFormHeading">Write a New Entry</h2>
+
+                <form id="journalForm">
+                    <label for="journalTitle">Entry Title</label>
+                    <input type="text" id="journalTitle" placeholder="Give today's thoughts a title..." maxlength="120" required>
+
+                    <label for="journalDate">Date</label>
+                    <input type="date" id="journalDate" required>
+
+                    <label>How are you feeling?</label>
+
+                    <div class="journal-mood-options">
+                        <label><input type="radio" name="journalMood" value="Happy" required> 😊 Happy</label>
+                        <label><input type="radio" name="journalMood" value="Calm"> 😌 Calm</label>
+                        <label><input type="radio" name="journalMood" value="Grateful"> 🥰 Grateful</label>
+                        <label><input type="radio" name="journalMood" value="Sad"> 😔 Sad</label>
+                        <label><input type="radio" name="journalMood" value="Stressed"> 😣 Stressed</label>
+                        <label><input type="radio" name="journalMood" value="Motivated"> ✨ Motivated</label>
+                    </div>
+
+                    <label for="journalContent">Your Thoughts</label>
+                    <textarea id="journalContent" rows="9" placeholder="Start writing... this space is yours." required></textarea>
+
+                    <div class="journal-form-actions">
+                        <button type="submit" id="journalSaveBtn">Save Entry</button>
+                        <button type="button" id="journalCancelBtn" hidden>Cancel Edit</button>
+                    </div>
+                </form>
+
+                <p id="journalMessage" role="status"></p>
+            </div>
+
+            <div class="journal-prompts-card">
+                <p class="journal-eyebrow">A LITTLE INSPIRATION</p>
+                <h2>Need Some Inspiration?</h2>
+
+                <div class="journal-prompt-list">
+                    <p>✦ What is one thing that made today meaningful?</p>
+                    <p>✦ What is something you learned about yourself recently?</p>
+                    <p>✦ What are three things you're grateful for?</p>
+                    <p>✦ What would you like your future self to know?</p>
+                </div>
+            </div>
+
+            <div class="journal-entries-section">
+                <div class="journal-entries-heading">
+                    <div>
+                        <p class="journal-eyebrow">YOUR MEMORIES</p>
+                        <h2>My Entries</h2>
+                        <p>Your thoughts, saved in one place.</p>
+                    </div>
+                    <input type="search" id="journalSearch" placeholder="Search entries...">
+                </div>
+
+                <div id="journalEntries">
+                    <p>Your journal entries will appear here.</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- CALENDAR & EVENTS -->
+        <section class="app-page" id="calendarPage">
+            <h1>Calendar & Events</h1>
+            <p>Plan your days and keep track of important events.</p>
+
+            <div class="calendar-layout">
+
+                <div class="calendar-card">
+                    <div class="calendar-toolbar">
+                        <button type="button" id="calendarPrevMonth">←</button>
+                        <h2 id="calendarMonthLabel"></h2>
+                        <button type="button" id="calendarNextMonth">→</button>
+                        <button type="button" id="calendarToday">Today</button>
+                    </div>
+
+                    <div id="calendarGrid"></div>
+                </div>
+
+                <div class="calendar-panel">
+                    <h2 id="selectedDateHeading">Selected Date</h2>
+                    <div id="selectedDateEvents">No events planned.</div>
+
+                    <h2>Upcoming Events</h2>
+                    <div id="upcomingEventsList">No upcoming events.</div>
+
+                    <h2 id="calendarFormHeading">Add a New Event</h2>
+
+                    <form id="calendarEventForm" class="calendar-form">
+                        <input type="text" id="calendarEventTitle" placeholder="Event title" required>
+                        <textarea id="calendarEventDescription" placeholder="Description (optional)"></textarea>
+
+                        <label for="calendarEventDate">Event Date</label>
+                        <input type="date" id="calendarEventDate" required>
+
+                        <label for="calendarEventStart">Start Time</label>
+                        <input type="time" id="calendarEventStart">
+
+                        <label for="calendarEventEnd">End Time</label>
+                        <input type="time" id="calendarEventEnd">
+
+                        <button type="submit" id="calendarSaveButton">Save Event</button>
+                        <button type="button" id="calendarCancelEdit" hidden>Cancel Edit</button>
+                    </form>
+
+                    <p id="calendarMessage"></p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- FINANCE -->
+        <section class="app-page" id="financePage">
+
+            <div class="finance-header">
+                <h1>Finance</h1>
+                <p>Understand your money and build healthy financial habits.</p>
+            </div>
+
+            <div class="finance-summary">
+                <div class="finance-card">
+                    <h3>Monthly Income</h3>
+                    <h2 class="finance-income" id="financeIncome">₹0.00</h2>
+                </div>
+
+                <div class="finance-card">
+                    <h3>Monthly Expenses</h3>
+                    <h2 class="finance-expense" id="financeExpense">₹0.00</h2>
+                </div>
+
+                <div class="finance-card">
+                    <h3>Monthly Balance</h3>
+                    <h2 class="finance-balance" id="financeBalance">₹0.00</h2>
+                </div>
+            </div>
+
+            <div class="finance-content">
+
+                <div class="finance-panel">
+                    <h2>Add Transaction</h2>
+
+                    <form id="financeForm" class="finance-form">
+                        <label for="financeType">Type</label>
+                        <select id="financeType" required>
+                            <option value="expense">Expense</option>
+                            <option value="income">Income</option>
+                        </select>
+
+                        <label for="financeAmount">Amount (₹)</label>
+                        <input type="number" id="financeAmount" min="0.01" step="0.01" placeholder="Enter amount" required>
+
+                        <label for="financeCategory">Category</label>
+                        <select id="financeCategory" required>
+                            <option value="Food">Food</option>
+                            <option value="Education">Education</option>
+                            <option value="Transport">Transport</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Bills">Bills</option>
+                            <option value="Health">Health</option>
+                            <option value="Savings">Savings</option>
+                            <option value="Other">Other</option>
+                        </select>
+
+                        <label for="financeDescription">Description</label>
+                        <input type="text" id="financeDescription" placeholder="What was it for?">
+
+                        <label for="financeDate">Date</label>
+                        <input type="date" id="financeDate" required>
+
+                        <button type="submit">Save Transaction</button>
+                    </form>
+
+                    <p id="financeMessage" role="status"></p>
+                </div>
+
+                <div class="finance-panel">
+                    <h2>Transactions</h2>
+                    <div id="financeTransactions">Loading transactions...</div>
+                </div>
+
+            </div>
+
+            <!-- MONTHLY BUDGETS -->
+            <div class="budget-section">
+                <h2>Monthly Budgets</h2>
+
+                <div class="budget-layout">
+
+                    <div class="budget-form-panel">
+                        <h3>Set a Budget</h3>
+
+                        <form id="budgetForm" class="budget-form">
+                            <label for="budgetCategory">Category</label>
+                            <select id="budgetCategory">
+                                <option value="Food">Food</option>
+                                <option value="Education">Education</option>
+                                <option value="Transport">Transport</option>
+                                <option value="Shopping">Shopping</option>
+                                <option value="Bills">Bills</option>
+                                <option value="Health">Health</option>
+                                <option value="Savings">Savings</option>
+                                <option value="Other">Other</option>
+                            </select>
+
+                            <label for="budgetAmount">Monthly Limit (₹)</label>
+                            <input type="number" id="budgetAmount" min="0.01" step="0.01" placeholder="Enter your budget" required>
+
+                            <label for="budgetMonth">Month</label>
+                            <input type="month" id="budgetMonth" required>
+
+                            <button type="submit">Save Budget</button>
+                        </form>
+
+                        <p id="budgetMessage" role="status"></p>
+                    </div>
+
+                    <div class="budget-list-panel">
+                        <h3>Your Budget Overview</h3>
+                        <div id="budgetList">Loading budgets...</div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- SAVINGS GOALS -->
+            <div class="savings-section">
+                <h2>Savings Goals</h2>
+
+                <div class="savings-layout">
+
+                    <div class="savings-form-panel">
+                        <h3>Create a Savings Goal</h3>
+
+                        <form id="savingsForm" class="savings-form">
+                            <label for="savingsGoalName">Goal Name</label>
+                            <input type="text" id="savingsGoalName" maxlength="100" placeholder="e.g. New Laptop" required>
+
+                            <label for="savingsTarget">Target Amount (₹)</label>
+                            <input type="number" id="savingsTarget" min="0.01" step="0.01" placeholder="Enter target amount" required>
+
+                            <label for="savingsSaved">Already Saved (₹)</label>
+                            <input type="number" id="savingsSaved" min="0" step="0.01" value="0" required>
+
+                            <label for="savingsDate">Target Date (optional)</label>
+                            <input type="date" id="savingsDate">
+
+                            <button type="submit" id="savingsSubmitButton">Create Savings Goal</button>
+                        </form>
+
+                        <p id="savingsMessage" role="status"></p>
+                    </div>
+
+                    <div class="savings-list-panel">
+                        <h3>Your Savings Goals</h3>
+                        <div id="savingsList">Loading savings goals...</div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- FINANCE ANALYTICS -->
+            <div class="finance-analytics">
+                <h2>Finance Analytics</h2>
+                <p>Understand your financial activity at a glance.</p>
+
+                <div class="analytics-grid">
+                    <div class="analytics-panel">
+                        <h3>Income vs Expenses</h3>
+                        <canvas id="incomeExpenseChart"></canvas>
+                    </div>
+
+                    <div class="analytics-panel">
+                        <h3>Expense Breakdown</h3>
+                        <canvas id="expenseCategoryChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="analytics-panel analytics-trend-panel">
+                    <h3>Monthly Financial Trends</h3>
+                    <canvas id="monthlyTrendChart"></canvas>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<!-- EXISTING SCRIPTS -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="supabase-config.js"></script>
+
+<script src="study.js"></script>
+<script src="script.js"></script>
+<script src="calendar.js"></script>
+<script src="finance.js"></script>
+<script src="finance-budget.js"></script>
+<script src="finance-savings.js"></script>
+<script src="finance-analytics.js"></script>
+<script src="journal.js"></script>
+<script src="nutrition.js"></script>
+<script src="growth.js"></script>
+<script src="period.js"></script>
+<script src="vault.js"></script>
+<script src="dashboard-auth.js"></script>
+
+<!-- GSAP ANIMATION LIBRARIES -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+
+<!-- LIFEOS 3D SCENE -->
+<script type="module" src="lifeos-3d.js"></script>
+
+</body>
+</html>

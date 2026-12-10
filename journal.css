@@ -1,0 +1,538 @@
+
+/* =========================================
+   LIFEOS JOURNAL
+   ESSENCE: Oxblood × Sand
+   PULSE: Midnight × Deep Plum
+========================================= */
+
+
+/* 1. MAIN LAYOUT */
+
+#journalPage {
+    width: 100%;
+    min-width: 0;
+    color: var(--text);
+    animation: journalFadeIn 0.4s ease;
+    box-sizing: border-box;
+}
+
+#journalPage *,
+#journalPage *::before,
+#journalPage *::after {
+    box-sizing: border-box;
+}
+
+@keyframes journalFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.journal-header {
+    margin-bottom: 28px;
+}
+
+.journal-eyebrow {
+    color: var(--dusty-rose);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.journal-header h1 {
+    font-size: clamp(30px, 4vw, 42px);
+    margin: 0 0 10px;
+    color: var(--text);
+    font-weight: 700;
+}
+
+.journal-header > p:last-child {
+    color: var(--muted-text);
+    margin: 0;
+    line-height: 1.7;
+}
+
+
+/* 2. WELCOME CARD */
+
+.journal-welcome-card {
+    position: relative;
+    overflow: hidden;
+    padding: 34px;
+    margin-bottom: 25px;
+    border-radius: var(--card-radius);
+    background: linear-gradient(
+        120deg,
+        var(--soft-blush),
+        var(--surface)
+    );
+    border: 1px solid var(--border);
+}
+
+.journal-welcome-card::after {
+    content: "✦";
+    position: absolute;
+    right: 35px;
+    top: 12px;
+    font-size: 90px;
+    color: var(--dusty-rose);
+    opacity: 0.13;
+    pointer-events: none;
+}
+
+.journal-welcome-card h2 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 30px;
+    color: var(--muted-rose);
+    margin: 0 0 10px;
+}
+
+.journal-welcome-card p {
+    color: var(--muted-text);
+    margin: 0;
+    line-height: 1.7;
+}
+
+
+/* 3. CARDS */
+
+.journal-editor-card,
+.journal-prompts-card,
+.journal-entries-section {
+    width: 100%;
+    min-width: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--card-radius);
+    padding: 28px;
+    margin-bottom: 25px;
+    box-shadow: var(--shadow);
+}
+
+.journal-editor-card h2,
+.journal-prompts-card h2,
+.journal-entries-heading h2 {
+    color: var(--text);
+    font-size: 22px;
+    margin: 0 0 22px;
+}
+
+
+/* 4. JOURNAL FORM */
+
+#journalForm {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    gap: 10px;
+}
+
+#journalForm > label {
+    display: block;
+    width: 100%;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 12px;
+}
+
+#journalForm input[type="text"],
+#journalForm input[type="date"],
+#journalForm textarea {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: var(--background);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+#journalForm input:focus,
+#journalForm textarea:focus {
+    border-color: var(--dusty-rose);
+    box-shadow: 0 0 0 3px rgba(138, 65, 73, 0.10);
+}
+
+#journalForm input::placeholder,
+#journalForm textarea::placeholder {
+    color: var(--muted-text);
+    opacity: 0.8;
+}
+
+#journalForm textarea {
+    min-height: 190px;
+    resize: vertical;
+    line-height: 1.8;
+}
+
+
+/* 5. MOOD SELECTOR */
+
+.journal-mood-options {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: 100%;
+    margin: 5px 0 12px;
+}
+
+.journal-mood-options label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 15px;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    background: var(--background);
+    color: var(--text);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.journal-mood-options label:hover {
+    border-color: var(--dusty-rose);
+    background: var(--soft-blush);
+}
+
+.journal-mood-options input[type="radio"] {
+    width: 15px;
+    height: 15px;
+    margin: 0;
+    accent-color: var(--dusty-rose);
+    cursor: pointer;
+}
+
+
+/* 6. FORM BUTTONS */
+
+.journal-form-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: 100%;
+    margin-top: 18px;
+}
+
+.journal-form-actions button {
+    min-height: 44px;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 10px;
+    background: var(--muted-rose);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.journal-form-actions button:hover {
+    background: var(--dusty-rose);
+    transform: translateY(-2px);
+}
+
+.journal-form-actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+#journalCancelBtn {
+    background: var(--soft-blush);
+    color: var(--text);
+}
+
+#journalCancelBtn:hover {
+    background: var(--border);
+}
+
+#journalCancelBtn[hidden] {
+    display: none !important;
+}
+
+#journalMessage {
+    min-height: 18px;
+    margin-top: 12px;
+    color: var(--dusty-rose);
+    font-size: 13px;
+}
+
+#journalMessage.success {
+    color: #39845D;
+}
+
+#journalMessage.error {
+    color: #C34E4E;
+}
+
+
+/* 7. JOURNAL PROMPTS */
+
+.journal-prompts-card {
+    background: var(--background);
+}
+
+.journal-prompts-card h2 {
+    margin-bottom: 20px;
+}
+
+.journal-prompt-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.journal-prompt-list p {
+    padding: 16px;
+    margin: 0;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--muted-text);
+    font-size: 13px;
+    line-height: 1.7;
+    transition: all 0.2s ease;
+}
+
+.journal-prompt-list p:hover {
+    border-color: var(--dusty-rose);
+    transform: translateY(-2px);
+}
+
+
+/* 8. SAVED ENTRIES HEADING */
+
+.journal-entries-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.journal-entries-heading h2 {
+    margin-bottom: 6px;
+}
+
+.journal-entries-heading p:last-child {
+    color: var(--muted-text);
+    font-size: 13px;
+    margin: 0;
+}
+
+#journalSearch {
+    width: 260px;
+    max-width: 100%;
+    padding: 13px 15px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: var(--background);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+#journalSearch:focus {
+    border-color: var(--dusty-rose);
+}
+
+
+/* 9. ENTRY CARDS */
+
+.journal-entry-card {
+    width: 100%;
+    padding: 22px;
+    margin-bottom: 15px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: var(--background);
+    transition: all 0.2s ease;
+}
+
+.journal-entry-card:hover {
+    border-color: var(--dusty-rose);
+    transform: translateY(-2px);
+}
+
+.journal-entry-card h3 {
+    color: var(--text);
+    font-size: 18px;
+    margin: 0 0 8px;
+    overflow-wrap: anywhere;
+}
+
+.journal-entry-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    color: var(--muted-text);
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.journal-entry-content {
+    color: var(--muted-text);
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 15px 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.journal-entry-actions {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+.journal-entry-actions button {
+    padding: 9px 15px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.journal-entry-actions button:hover {
+    border-color: var(--dusty-rose);
+    color: var(--dusty-rose);
+}
+
+.journal-entry-actions .journal-delete-btn:hover {
+    border-color: #b94b4b;
+    color: #b94b4b;
+}
+
+
+/* 10. EMPTY STATE */
+
+.journal-empty,
+.journal-empty-state {
+    padding: 35px 20px;
+    text-align: center;
+    border: 1px dashed var(--border);
+    border-radius: 14px;
+    color: var(--muted-text);
+    line-height: 1.8;
+}
+
+
+/* 11. PULSE THEME */
+
+body.pulse-theme .journal-welcome-card {
+    background: linear-gradient(120deg, #343142, #24232E);
+}
+
+body.pulse-theme .journal-welcome-card h2 {
+    color: #B4ADCF;
+}
+
+body.pulse-theme .journal-welcome-card::after {
+    color: #9290BD;
+}
+
+body.pulse-theme .journal-mood-options label:hover {
+    background: #343142;
+}
+
+body.pulse-theme .journal-prompts-card {
+    background: #1D1C26;
+}
+
+body.pulse-theme .journal-prompt-list p {
+    background: #24232E;
+}
+
+body.pulse-theme .journal-form-actions button {
+    background: #777092;
+    color: #ffffff;
+}
+
+body.pulse-theme .journal-form-actions button:hover {
+    background: #9290BD;
+}
+
+body.pulse-theme #journalCancelBtn {
+    background: #343142;
+    color: #F4F1F8;
+}
+
+body.pulse-theme .journal-entry-card {
+    background: #24232E;
+}
+
+
+/* 12. RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+    .journal-editor-card,
+    .journal-prompts-card,
+    .journal-entries-section {
+        padding: 20px;
+    }
+
+    .journal-welcome-card {
+        padding: 25px;
+    }
+
+    .journal-prompt-list {
+        grid-template-columns: 1fr;
+    }
+
+    .journal-entries-heading {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    #journalSearch {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .journal-mood-options {
+        gap: 8px;
+    }
+
+    .journal-mood-options label {
+        font-size: 12px;
+        padding: 9px 11px;
+    }
+
+    .journal-form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .journal-form-actions button {
+        width: 100%;
+    }
+}
